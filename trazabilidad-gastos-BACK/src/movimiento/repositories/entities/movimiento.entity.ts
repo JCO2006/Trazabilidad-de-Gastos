@@ -1,4 +1,4 @@
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { Categoria } from '@categoria/repositories/entities';
 import { Producto } from '@producto/repositories/entities';
 
@@ -10,6 +10,8 @@ export enum TipoMovimiento {
 }
 
 @Entity('movimientos')
+@Index('idx_movimientos_producto_fecha', ['productoId', 'fechaMovimiento'])
+@Index('idx_movimientos_categoria_fecha', ['categoriaId', 'fechaMovimiento'])
 export class Movimiento {
   @PrimaryGeneratedColumn('uuid')
   id: string;

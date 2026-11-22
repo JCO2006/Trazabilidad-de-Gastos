@@ -1,6 +1,6 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { CategoriaService } from '../categoria';
-import { CreateMovimientoDto, CreateTransferenciaDto, UpdateMovimientoDto } from './dto';
+import { CreateMovimientoDto, CreateTransferenciaDto, QueryMovimientoDto, UpdateMovimientoDto } from './dto';
 import { TipoMovimiento, MovimientoRepository } from './repositories';
 
 @Injectable()
@@ -28,8 +28,11 @@ export class MovimientoService {
     return this.repository.save(movimiento);
   }
 
-  findAll(productoId?: string) {
-    return this.repository.findAll(productoId);
+  findAll(query: QueryMovimientoDto) {
+    if (query.desde && query.hasta && query.desde.slice(0, 10) > query.hasta.slice(0, 10)) {
+      throw new BadRequestException('La fecha desde no puede ser posterior a la fecha hasta');
+    }
+    return this.repository.findAll(query);
   }
 
   async findOne(id: string) {

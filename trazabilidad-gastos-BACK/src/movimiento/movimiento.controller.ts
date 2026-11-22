@@ -1,6 +1,6 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete, ParseUUIDPipe, Query } from '@nestjs/common';
 import { MovimientoService } from './movimiento.service';
-import { CreateMovimientoDto, CreateTransferenciaDto, UpdateMovimientoDto } from './dto';
+import { CreateMovimientoDto, CreateTransferenciaDto, QueryMovimientoDto, UpdateMovimientoDto } from './dto';
 
 @Controller('movimiento')
 export class MovimientoController {
@@ -22,8 +22,8 @@ export class MovimientoController {
   }
 
   @Get()
-  findAll(@Query('productoId') productoId?: string) {
-    return this.movimientoService.findAll(productoId);
+  findAll(@Query() query: QueryMovimientoDto) {
+    return this.movimientoService.findAll(query);
   }
 
   @Get(':id')

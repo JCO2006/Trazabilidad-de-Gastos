@@ -24,7 +24,8 @@
     "paths": {
       "@movimiento/*": ["src/movimiento/*"],
       "@producto/*": ["src/producto/*"],
-      "@categoria/*": ["src/categoria/*"]
+      "@categoria/*": ["src/categoria/*"],
+      "@monto/*": ["src/monto/*"]
     }
 
   }

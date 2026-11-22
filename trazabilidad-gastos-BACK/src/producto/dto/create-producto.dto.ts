@@ -1,10 +1,15 @@
-import { IsNotEmpty, IsNumberString, IsString, Length, Matches, MaxLength } from 'class-validator';
+import { IsNotEmpty, IsNumberString, IsOptional, IsString, Length, Matches, MaxLength } from 'class-validator';
 
 export class CreateProductoDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
   nombre: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(255)
+  descripcion?: string;
 
   @IsString()
   @Length(3, 3)

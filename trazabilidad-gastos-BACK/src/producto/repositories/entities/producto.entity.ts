@@ -8,6 +8,9 @@ export class Producto {
   @Column({ length: 100 })
   nombre: string;
 
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  descripcion: string | null;
+
   @Column({ length: 3 })
   moneda: string;
 
